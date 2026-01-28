@@ -10,22 +10,73 @@ cd py_tools
 # 安装基础依赖
 uv sync
 
-# 按需安装特定模块的依赖
-uv sync --extra pdf        # PDF 处理
-uv sync --extra markdown   # Markdown 处理
-uv sync --extra image      # 图片处理
-uv sync --extra ocr        # OCR 文字识别
-uv sync --extra translate  # 翻译工具
-
-# 安装所有依赖
-uv sync --extra all
+# 按需安装特定功能
+uv sync --extra markdown     # HTML/Markdown 处理
+uv sync --extra geekbang     # 极客时间下载
+uv sync --extra xiaobaotong  # 小报童下载
+uv sync --extra all          # 全部功能
 ```
 
-## 🚀 使用方式
+## 🚀 可用脚本
+
+| 脚本 | 功能 | 所需依赖 |
+|------|------|----------|
+| `batch_rename.py` | 批量重命名文件 | 无 |
+| `html_to_md.py` | HTML 转 Markdown | `--extra markdown` |
+| `geekbang_article.py` | 极客时间文章下载 | `--extra geekbang` |
+| `xiaobaotong.py` | 小报童文章下载 | `--extra xiaobaotong` |
+| `video_split.py` | 大视频分割 | ffmpeg |
+
+## 📖 使用示例
+
+### HTML 转 Markdown
 
 ```bash
-# 运行脚本（uv 自动处理环境）
-uv run scripts/batch_rename.py ./docs --prefix "test_" --dry-run
+# 单文件转换
+uv run scripts/html_to_md.py input.html
+
+# 按章节分割
+uv run scripts/html_to_md.py input.html --chapters
+```
+
+### 极客时间文章下载
+
+```bash
+# 设置环境变量
+export GEEKBANG_COOKIE="your_cookie_here"
+export GEEKBANG_CID="123456"
+
+# 运行下载
+uv run scripts/geekbang_article.py
+
+# 或使用命令行参数
+uv run scripts/geekbang_article.py --cid 123456 --name "课程名"
+```
+
+### 小报童文章下载
+
+```bash
+# 设置环境变量
+export XIAOBAOTONG_AUTH="your_token_here"
+
+# 运行下载
+uv run scripts/xiaobaotong.py --paper LinWai
+```
+
+### 视频分割
+
+```bash
+# 分割大于 190MB 的视频
+uv run scripts/video_split.py ./videos
+
+# 预览模式
+uv run scripts/video_split.py ./videos --dry-run
+```
+
+### 批量重命名
+
+```bash
+uv run scripts/batch_rename.py ./docs --prefix "2024_" --dry-run
 ```
 
 ## 📂 目录结构
@@ -36,29 +87,34 @@ py_tools/
 ├── README.md          # 使用说明
 ├── scripts/           # 可独立运行的脚本
 │   ├── batch_rename.py
-│   └── ...
-└── utils/             # 共享工具函数
-    ├── file_utils.py
-    └── text_utils.py
+│   ├── html_to_md.py
+│   ├── geekbang_article.py
+│   ├── xiaobaotong.py
+│   └── video_split.py
+├── utils/             # 共享工具库
+│   ├── file_utils.py
+│   ├── text_utils.py
+│   ├── http_utils.py
+│   ├── html_utils.py
+│   └── crypto_utils.py
+└── resources/         # 静态资源
+    └── template.html
 ```
-
-## 🔧 可用脚本
-
-| 脚本 | 功能 | 所需依赖 |
-|------|------|----------|
-| `pdf_to_md.py` | PDF 转 Markdown | `--extra pdf` |
-| `batch_rename.py` | 批量重命名文件 | 无 |
-| `img_compress.py` | 图片批量压缩 | `--extra image` |
 
 ## ✨ 添加新脚本
 
-1. 在 `scripts/` 中创建新文件
-2. 使用以下模板：
+在 `scripts/` 中创建新文件，使用以下模板：
 
 ```python
 #!/usr/bin/env python3
 """脚本描述"""
 import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from utils import make_request, safe_filename  # 按需导入
+
 
 def main():
     parser = argparse.ArgumentParser(description="脚本描述")
@@ -67,7 +123,9 @@ def main():
     
     # 你的逻辑
     print(f"处理: {args.input}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
 ```

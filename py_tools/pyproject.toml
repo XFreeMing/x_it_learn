@@ -7,17 +7,33 @@ requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]
-# 按模块分组依赖，按需安装
-pdf = ["pypdf>=4.0", "pdf2image>=1.17"]
-markdown = ["markdown>=3.5", "beautifulsoup4>=4.12"]
-image = ["pillow>=10.0"]
-ocr = ["pytesseract>=0.3"]
-translate = ["deep-translator>=1.11"]
-all = ["py-tools[pdf,markdown,image,ocr,translate]"]
+# 基础工具（HTML/Markdown 处理）
+markdown = [
+    "beautifulsoup4>=4.12",
+    "markdownify>=0.11",
+]
 
-[project.scripts]
-# 命令行入口点（可选）
-py-tools = "py_tools.cli:main"
+# 极客时间相关
+geekbang = [
+    "requests>=2.31",
+    "jinja2>=3.1",
+    "markdown>=3.5",
+    "python-dotenv>=1.0",
+    "pycryptodome>=3.20",
+    "playwright>=1.50",
+]
+
+# 小报童相关
+xiaobaotong = [
+    "requests>=2.31",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+]
+
+# 全部依赖
+all = [
+    "py-tools[markdown,geekbang,xiaobaotong]",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["."]
