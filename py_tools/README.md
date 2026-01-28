@@ -23,11 +23,9 @@ uv sync --extra all
 
 ## 🚀 使用方式
 
-每个脚本都可以独立运行：
-
 ```bash
-# 直接运行脚本
-uv run python scripts/batch_rename.py ./docs --prefix "test_" --dry-run
+# 运行脚本（uv 自动处理环境）
+uv run scripts/batch_rename.py ./docs --prefix "test_" --dry-run
 ```
 
 ## 📂 目录结构
