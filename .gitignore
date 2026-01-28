@@ -1,0 +1,43 @@
+# =========================
+# 编译输出 / Build Outputs
+# =========================
+
+# Rust
+**/target/
+
+# Java
+**/build/
+**/*.class
+**/*.jar
+**/*.war
+
+# Go
+**/bin/
+**/*.exe
+
+# Node.js
+**/node_modules/
+**/dist/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+
+# =========================
+# IDE / 编辑器
+# =========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# =========================
+# 临时文件 / Temp Files
+# =========================
+*.log
+*.tmp
+*.bak
