@@ -24,6 +24,7 @@ uv sync --extra all          # 全部功能
 | `batch_rename.py` | 批量重命名文件 | 无 |
 | `html_to_md.py` | HTML 转 Markdown | `--extra markdown` |
 | `geekbang_article.py` | 极客时间文章下载 | `--extra geekbang` |
+| `geekbang_video.py` | 极客时间视频下载 | `--extra geekbang` + ffmpeg |
 | `xiaobaotong.py` | 小报童文章下载 | `--extra xiaobaotong` |
 | `video_split.py` | 大视频分割 | ffmpeg |
 
@@ -51,6 +52,22 @@ uv run scripts/geekbang_article.py
 
 # 或使用命令行参数
 uv run scripts/geekbang_article.py --cid 123456 --name "课程名"
+```
+
+### 极客时间视频下载
+
+```bash
+# 需要先准备 .geekbang_videos.json 数据库文件
+# 使用 Playwright 自动获取 Cookie
+
+# 下载所有视频
+uv run scripts/geekbang_video.py
+
+# 只下载指定课程
+uv run scripts/geekbang_video.py --class-id 812
+
+# 只下载指定文章
+uv run scripts/geekbang_video.py --article-id 935599
 ```
 
 ### 小报童文章下载
