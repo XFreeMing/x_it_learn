@@ -22,3 +22,7 @@ from .crypto_utils import (
     decrypt_ts_pes_level,
     download_and_decrypt_segment,
 )
+from .aliyun_utils import (
+    get_play_auth,
+    get_aliyun_play_info,
+)

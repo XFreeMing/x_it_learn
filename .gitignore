@@ -50,3 +50,4 @@ get_any_content/
 # 私有脚本（包含敏感 API）
 py_tools/scripts/geekbang_*.py
 py_tools/scripts/xiaobaotong.py
+py_tools/scripts/geekbang_video.py
